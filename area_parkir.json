@@ -1,0 +1,22 @@
+[
+    {
+        "id_area": 1,
+        "nama_area": "Area A",
+        "kapasitas": 50
+    },
+    {
+        "id_area": 2,
+        "nama_area": "Area B",
+        "kapasitas": 40
+    },
+    {
+        "id_area": 3,
+        "nama_area": "Area C",
+        "kapasitas": 30
+    },
+    {
+        "nama_area": "atas",
+        "kapasitas": 10,
+        "id_area": 4
+    }
+]

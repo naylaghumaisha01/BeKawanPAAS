@@ -1,0 +1,58 @@
+[
+    {
+        "id_data": 1,
+        "id_kendaraan": 1,
+        "id_area": 1,
+        "waktu_masuk": "2026-11-17T15:43:08+07:00",
+        "waktu_keluar": "2026-11-17T15:47:44+07:00"
+    },
+    {
+        "id_data": 2,
+        "id_kendaraan": 1,
+        "id_area": 1,
+        "waktu_masuk": "2026-11-17T15:48:25+07:00",
+        "waktu_keluar": "2026-12-03T21:02:59",
+        "nim": "103012430061",
+        "status": "keluar"
+    },
+    {
+        "id_data": 3,
+        "id_kendaraan": 3,
+        "id_area": 1,
+        "waktu_masuk": "2026-11-17T15:50:06+07:00",
+        "waktu_keluar": null
+    },
+    {
+        "id_data": 4,
+        "nim": "103012400267",
+        "nama_mahasiswa": "Gumilang Abdillah Rabbani",
+        "id_kendaraan": 4,
+        "nomor_polisi": "BG 9393 BAY",
+        "id_area": 1,
+        "nama_area": "Area A",
+        "waktu_masuk": "2026-12-03T21:03:28",
+        "waktu_keluar": null,
+        "status": "masuk"
+    },
+    {
+        "id_data": 5,
+        "nim": "102012300001",
+        "nama_mahasiswa": "Abdul",
+        "id_kendaraan": 5,
+        "nomor_polisi": "B 1234 BAC",
+        "id_area": 1,
+        "nama_area": "Area A",
+        "waktu_masuk": "2026-12-03T21:06:55",
+        "waktu_keluar": "2026-12-03T21:06:58",
+        "status": "keluar"
+    },
+    {
+        "id_kendaraan": 2,
+        "id_area": 1,
+        "waktu_masuk": "2026-12-03T14:07:00.000Z",
+        "id_data": 6,
+        "waktu_keluar": "2026-12-03T21:08:11",
+        "status": "keluar",
+        "nim": "103012400012"
+    }
+]

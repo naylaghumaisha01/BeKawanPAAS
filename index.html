@@ -1,0 +1,333 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParkirTULT — Sistem Informasi Parkir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><span class="brand-icon">P</span></div>
+      <div>
+        <div class="brand-name">Parkir<span>TULT</span></div>
+        <div class="brand-sub">SMART PARKING SYSTEM</div>
+      </div>
+    </div>
+
+    <div class="side-label">MENU UTAMA</div>
+    <nav class="nav-menu">
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+      <button class="nav-item" data-page="parkir"><span class="nav-icon">↔</span>Transaksi Parkir</button>
+      <button class="nav-item" data-page="riwayat"><span class="nav-icon">◷</span>Riwayat Parkir</button>
+    </nav>
+
+    <div class="side-label management-label">MANAJEMEN DATA</div>
+    <nav class="nav-menu">
+      <button class="nav-item" data-page="mahasiswa"><span class="nav-icon">♙</span>Mahasiswa</button>
+      <button class="nav-item" data-page="kendaraan"><span class="nav-icon">▱</span>Kendaraan</button>
+      <button class="nav-item" data-page="area_parkir"><span class="nav-icon">⌖</span>Area Parkir</button>
+      <button class="nav-item" data-page="data_parkir"><span class="nav-icon">▤</span>Data Parkir</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <div class="help-symbol">?</div>
+        <div>
+          <b>Butuh bantuan?</b>
+          <span>Parkir lebih mudah dengan ParkirTULT.</span>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span> Sistem berjalan
+        <span class="version">v1.0</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+
+      <div class="breadcrumb">
+        ParkirTULT <span>/</span> <b id="breadcrumbPage">Dashboard</b>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-indicator">
+          <span class="status-dot"></span> Live system
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="avatar">
+            {{ user.nama[0]|upper if user and user.nama else 'U' }}
+          </div>
+          <div style="display:flex;flex-direction:column;">
+            <b style="font-size:13px;color:#183b65;">
+              {{ user.nama if user else 'Pengguna' }}
+            </b>
+            <small style="font-size:11px;color:#888;">Pengguna ParkirTULT</small>
+          </div>
+        </div>
+
+        <a href="{{ url_for('logout') }}"
+           onclick="return confirm('Yakin ingin logout?')"
+           style="
+             background:#dc3545;
+             color:white;
+             padding:10px 15px;
+             border-radius:8px;
+             text-decoration:none;
+             font-size:13px;
+             font-weight:700;
+           ">
+          Logout
+        </a>
+      </div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">OVERVIEW</div>
+          <h1>Dashboard</h1>
+          <p>Selamat datang di sistem informasi parkir motor TULT.</p>
+        </div>
+        <div class="date-chip" id="todayDate">Hari ini</div>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total Kapasitas</span><span class="stat-icon blue">▦</span></div>
+          <div class="stat-value" id="totalCapacity">0</div>
+          <div class="stat-foot">Kapasitas seluruh area</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Slot Terisi</span><span class="stat-icon orange">▣</span></div>
+          <div class="stat-value" id="occupied">0</div>
+          <div class="stat-foot">Kendaraan sedang parkir</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Slot Tersedia</span><span class="stat-icon green">✓</span></div>
+          <div class="stat-value" id="available">0</div>
+          <div class="stat-foot">Slot yang dapat digunakan</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Mahasiswa</span><span class="stat-icon purple">♙</span></div>
+          <div class="stat-value" id="studentCount">0</div>
+          <div class="stat-foot">Terdaftar dalam sistem</div>
+        </article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel area-panel">
+          <div class="panel-heading">
+            <div><h2>Kapasitas Area Parkir</h2><p>Pantau ketersediaan slot di setiap area.</p></div>
+            <span class="pill pill-blue">Real-time</span>
+          </div>
+          <div id="areaCards" class="area-list"></div>
+        </section>
+
+        <section class="panel quick-panel">
+          <div class="panel-heading">
+            <div><h2>Akses Cepat</h2><p>Pilih aktivitas yang ingin dilakukan.</p></div>
+          </div>
+          <button class="quick-action" data-goto="parkir">
+            <span class="quick-icon q-blue">↗</span>
+            <span><b>Parkir Masuk</b><small>Catat kendaraan masuk</small></span><i>→</i>
+          </button>
+          <button class="quick-action" data-goto="parkir">
+            <span class="quick-icon q-orange">↙</span>
+            <span><b>Parkir Keluar</b><small>Catat kendaraan keluar</small></span><i>→</i>
+          </button>
+          <button class="quick-action" data-goto="riwayat">
+            <span class="quick-icon q-purple">◷</span>
+            <span><b>Riwayat Parkir</b><small>Lihat aktivitas parkir</small></span><i>→</i>
+          </button>
+        </section>
+      </div>
+
+      <section class="panel recent-panel">
+        <div class="panel-heading">
+          <div><h2>Aktivitas Parkir Terbaru</h2><p>Ringkasan transaksi kendaraan.</p></div>
+          <button class="text-button" data-goto="riwayat">Lihat semua →</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>MAHASISWA</th><th>NIM</th><th>KENDARAAN</th><th>AREA</th><th>WAKTU MASUK</th><th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="recentTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="page-parkir">
+      <div class="page-heading">
+        <div><div class="eyebrow">TRANSAKSI</div><h1>Transaksi Parkir</h1><p>Kelola proses parkir masuk dan parkir keluar mahasiswa.</p></div>
+      </div>
+
+      <div class="transaction-layout">
+        <section class="panel transaction-panel">
+          <div class="tabs">
+            <button class="tab active" data-tab="masuk">↗ Parkir Masuk</button>
+            <button class="tab" data-tab="keluar">↙ Parkir Keluar</button>
+          </div>
+
+          <div id="entryForm" class="transaction-form">
+            <div class="form-intro">
+              <div class="form-icon">↗</div>
+              <div><h2>Parkir Masuk</h2><p>Masukkan NIM untuk memulai transaksi parkir.</p></div>
+            </div>
+            <label for="entryNim">Nomor Induk Mahasiswa (NIM)</label>
+            <div class="input-with-button">
+              <input id="entryNim" placeholder="Contoh: 103012400001" autocomplete="off">
+              <button id="verifyNim" class="btn btn-secondary">Verifikasi</button>
+            </div>
+            <div id="studentPreview" class="student-preview hidden"></div>
+            <div id="entryOptions" class="hidden">
+              <label for="entryVehicle">Pilih Kendaraan</label>
+              <select id="entryVehicle"></select>
+              <label for="entryArea">Pilih Area Parkir</label>
+              <select id="entryArea"></select>
+              <div class="info-note">Kapasitas area akan diperbarui otomatis setelah transaksi berhasil.</div>
+              <button id="submitEntry" class="btn btn-primary full-btn">Konfirmasi Parkir Masuk →</button>
+            </div>
+          </div>
+
+          <div id="exitForm" class="transaction-form hidden">
+            <div class="form-intro">
+              <div class="form-icon exit-icon">↙</div>
+              <div><h2>Parkir Keluar</h2><p>Masukkan NIM untuk menyelesaikan transaksi parkir.</p></div>
+            </div>
+            <label for="exitNim">Nomor Induk Mahasiswa (NIM)</label>
+            <input id="exitNim" placeholder="Masukkan NIM mahasiswa" autocomplete="off">
+            <div class="info-note">Sistem akan mencari kendaraan yang masih tercatat berada di area parkir.</div>
+            <button id="submitExit" class="btn btn-primary full-btn">Konfirmasi Parkir Keluar →</button>
+          </div>
+        </section>
+
+        <aside class="panel transaction-aside">
+          <div class="aside-illustration">P</div>
+          <h3>Parkir lebih praktis.</h3>
+          <p>Gunakan NIM sebagai simulasi pemindaian KTM untuk mencatat aktivitas parkir secara mandiri.</p>
+          <div class="aside-tip">
+            <b>Informasi</b>
+            <span>Pastikan NIM dan kendaraan sudah terdaftar pada sistem sebelum melakukan transaksi.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="page-riwayat">
+      <div class="page-heading">
+        <div><div class="eyebrow">RECORDS</div><h1>Riwayat Parkir</h1><p>Daftar seluruh aktivitas kendaraan masuk dan keluar.</p></div>
+        <button class="btn btn-secondary" id="refreshHistory">↻ Refresh</button>
+      </div>
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>MAHASISWA</th><th>NIM</th><th>NOMOR POLISI</th><th>AREA</th><th>WAKTU MASUK</th><th>WAKTU KELUAR</th><th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="page-mahasiswa">
+      <div class="page-heading">
+        <div><div class="eyebrow">DATA MASTER</div><h1>Data Mahasiswa</h1><p>Kelola identitas mahasiswa yang terdaftar.</p></div>
+        <button class="btn btn-primary" data-add="mahasiswa">＋ Tambah Mahasiswa</button>
+      </div>
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>NIM</th><th>NAMA MAHASISWA</th><th>AKSI</th></tr></thead>
+            <tbody id="mahasiswaTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="page-kendaraan">
+      <div class="page-heading">
+        <div><div class="eyebrow">DATA MASTER</div><h1>Data Kendaraan</h1><p>Kelola kendaraan yang terdaftar pada mahasiswa.</p></div>
+        <button class="btn btn-primary" data-add="kendaraan">＋ Tambah Kendaraan</button>
+      </div>
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>PEMILIK</th><th>NIM</th><th>NOMOR POLISI</th><th>AKSI</th></tr></thead>
+            <tbody id="kendaraanTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="page-area_parkir">
+      <div class="page-heading">
+        <div><div class="eyebrow">DATA MASTER</div><h1>Area Parkir</h1><p>Atur lokasi dan kapasitas area parkir motor.</p></div>
+        <button class="btn btn-primary" data-add="area_parkir">＋ Tambah Area</button>
+      </div>
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>NAMA AREA</th><th>KAPASITAS</th><th>TERISI</th><th>TERSEDIA</th><th>AKSI</th></tr></thead>
+            <tbody id="area_parkirTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="page-data_parkir">
+      <div class="page-heading">
+        <div><div class="eyebrow">DATA MASTER</div><h1>Data Parkir</h1><p>Kelola catatan aktivitas parkir kendaraan.</p></div>
+        <button class="btn btn-primary" data-add="data_parkir">＋ Tambah Data Parkir</button>
+      </div>
+      <section class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>KENDARAAN</th><th>AREA</th><th>WAKTU MASUK</th><th>WAKTU KELUAR</th><th>STATUS</th><th>AKSI</th></tr></thead>
+            <tbody id="data_parkirTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div><div class="eyebrow">FORM DATA</div><h2 id="modalTitle">Tambah Data</h2></div>
+      <button class="close-modal" id="closeModal">×</button>
+    </div>
+    <form id="entityForm">
+      <div id="modalFields" class="modal-fields"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelModal">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+```

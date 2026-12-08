@@ -1,0 +1,27 @@
+[
+    {
+        "id_mahasiswa": 1,
+        "nim": "103012430061",
+        "nama": "Dillah Emeylia Putri"
+    },
+    {
+        "id_mahasiswa": 2,
+        "nim": "103012400012",
+        "nama": "Nayla Ghumaisha"
+    },
+    {
+        "id_mahasiswa": 3,
+        "nim": "1103012400127",
+        "nama": "Fadhlurrahman Azra"
+    },
+    {
+        "id_mahasiswa": 4,
+        "nim": "103012400267",
+        "nama": "Gumilang Abdillah Rabbani"
+    },
+    {
+        "nim": "102012300001",
+        "nama": "Abdul",
+        "id_mahasiswa": 5
+    }
+]

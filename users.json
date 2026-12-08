@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "nama": "Dillah Emeylia Putri",
+        "email": "dillah@gmail.com",
+        "password": "scrypt:32768:8:1$93qCxeHV2m0Uqkw7$57d154f3e05f1e2e4b3b78e9ea5fc0445fb6482e31eacaded46534b447d07c4839176c179d11d970ba7aa8347780032ff90d5ee4328fca885d898be934e5af09"
+    },
+    {
+        "id": 2,
+        "nama": "Nayla",
+        "email": "nayla@gmail.com",
+        "password": "scrypt:32768:8:1$mbtc7FBzVa1dxcaO$aabdfe3c17f079a7221b15a38815915d73a60ced24bba769bb7e4ecc3e7909a069337bb956c31b185aa295fb8d79796fc7fd1e56b9c3db83f77280d63ab6e6df"
+    },
+    {
+        "id": 3,
+        "nama": "Azra",
+        "email": "azra@gmail.com",
+        "password": "scrypt:32768:8:1$nNwUfF6HupEhx1EN$d7fdb4be449a613202d88ad0959f6c551de1a873e04e6be746579ea457f97efb132ad58abff4f40cfb545ca95f3b9e0365b4e54e557b2ac43e86cbacea0b13cc"
+    }
+]

@@ -1,0 +1,27 @@
+[
+    {
+        "id_kendaraan": 1,
+        "id_mahasiswa": 1,
+        "nomor_polisi": "D 1234 TLT"
+    },
+    {
+        "id_kendaraan": 2,
+        "id_mahasiswa": 2,
+        "nomor_polisi": "D 5678 TLT"
+    },
+    {
+        "id_kendaraan": 3,
+        "id_mahasiswa": 3,
+        "nomor_polisi": "D 9012 TLT"
+    },
+    {
+        "id_kendaraan": 4,
+        "id_mahasiswa": 4,
+        "nomor_polisi": "BG 9393 BAY"
+    },
+    {
+        "id_mahasiswa": 5,
+        "nomor_polisi": "B 1234 BAC",
+        "id_kendaraan": 5
+    }
+]
